@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mishka Pramod — Resume</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#101820;
+    --paper:#F7F7F4;
+    --panel:#FFFFFF;
+    --rule:#DADAD3;
+    --accent:#1F6F5C;   /* deep emerald - nods to terminal/cloud */
+    --accent-soft:#E4EFEA;
+    --amber:#C77B2E;    /* warm secondary accent for hackathon/achievement tags */
+    --muted:#5B6570;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sheet{
+    max-width:880px;
+    margin:48px auto;
+    background:var(--panel);
+    border:1px solid var(--rule);
+    box-shadow:0 1px 3px rgba(16,24,32,0.04);
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    padding:44px 56px 30px;
+    border-bottom:2px solid var(--ink);
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    flex-wrap:wrap;
+  }
+  .name-block h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:2.6rem;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin:0 0 6px;
+  }
+  .role-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem;
+    color:var(--accent);
+    letter-spacing:0.02em;
+  }
+  .role-line span{ color: var(--muted); }
+  .contact{
+    text-align:right;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.8rem;
+    line-height:1.9;
+    color:var(--ink);
+  }
+  .contact a{ color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent-soft); }
+  .contact a:hover{ border-bottom-color: var(--accent); }
+
+  /* ---------- Layout ---------- */
+  .body-grid{
+    display:grid;
+    grid-template-columns:1fr 2fr;
+  }
+  .rail{
+    border-right:1px solid var(--rule);
+    padding:36px 32px;
+    background:#FBFBF9;
+  }
+  .main{
+    padding:36px 40px;
+  }
+
+  .block{ margin-bottom:34px; }
+  .block:last-child{ margin-bottom:0; }
+
+  .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .label::before{
+    content:"";
+    width:6px; height:6px;
+    background:var(--accent);
+    display:inline-block;
+    border-radius:1px;
+  }
+
+  /* Objective */
+  .objective{
+    font-size:1rem;
+    line-height:1.65;
+    color:#2A333C;
+    padding:2px 0 0;
+  }
+  .objective strong{ color:var(--ink); }
+
+  /* Rail: education */
+  .edu-item{ margin-bottom:20px; }
+  .edu-item:last-child{ margin-bottom:0; }
+  .edu-degree{ font-weight:600; font-size:0.92rem; margin-bottom:2px; }
+  .edu-school{ font-size:0.85rem; color:var(--muted); margin-bottom:4px; }
+  .edu-meta{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.75rem;
+    color:var(--accent);
+  }
+
+  /* Rail: skills */
+  .skill-group{ margin-bottom:16px; }
+  .skill-group:last-child{ margin-bottom:0; }
+  .skill-cat{
+    font-size:0.72rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--muted);
+    margin-bottom:7px;
+  }
+  .chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    padding:3px 9px;
+    background:var(--accent-soft);
+    color:#175142;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+
+  /* Rail: languages */
+  .lang-row{
+    display:flex; justify-content:space-between;
+    font-size:0.85rem;
+    padding:5px 0;
+    border-bottom:1px dashed var(--rule);
+  }
+  .lang-row:last-child{ border-bottom:none; }
+
+  /* Main: projects */
+  .entry{
+    padding-bottom:22px;
+    margin-bottom:22px;
+    border-bottom:1px solid var(--rule);
+  }
+  .entry:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
+  .entry-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:12px;
+    margin-bottom:6px;
+    flex-wrap:wrap;
+  }
+  .entry-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:1.02rem;
+  }
+  .entry-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--amber);
+    white-space:nowrap;
+  }
+  .entry p{
+    margin:0;
+    font-size:0.9rem;
+    line-height:1.6;
+    color:#37414B;
+  }
+
+  /* Certifications */
+  .cert-list{ list-style:none; margin:0; padding:0; }
+  .cert-list li{
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    font-size:0.88rem;
+    padding:9px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  .cert-list li:last-child{ border-bottom:none; }
+  .cert-name{ color:var(--ink); }
+  .cert-issuer{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.76rem;
+    color:var(--muted);
+    text-align:right;
+    white-space:nowrap;
+  }
+  .status-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem;
+    color:var(--amber);
+    margin-left:6px;
+  }
+
+  /* Achievements */
+  .ach-grid{ display:grid; gap:16px; }
+  .ach-item{ display:flex; gap:14px; }
+  .ach-marker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color:var(--accent);
+    padding-top:2px;
+    min-width:20px;
+  }
+  .ach-title{ font-weight:600; font-size:0.92rem; margin-bottom:3px; }
+  .ach-desc{ font-size:0.87rem; color:#3E4750; line-height:1.55; }
+
+  footer{
+    padding:20px 56px 30px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    color:var(--muted);
+    text-align:center;
+    letter-spacing:0.05em;
+  }
+
+  @media (max-width:720px){
+    .sheet{ margin:0; border:none; }
+    header{ padding:30px 24px; flex-direction:column; align-items:flex-start; }
+    .contact{ text-align:left; }
+    .body-grid{ grid-template-columns:1fr; }
+    .rail{ border-right:none; border-bottom:1px solid var(--rule); }
+    .main{ padding:28px 24px; }
+    .rail{ padding:28px 24px; }
+  }
+
+  @media print{
+    body{ background:#fff; }
+    .sheet{ margin:0; box-shadow:none; border:none; max-width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="name-block">
+      <h1>Mishka Pramod</h1>
+      <div class="role-line">cloud <span>·</span> web dev <span>·</span> cybersecurity</div>
+    </div>
+    <div class="contact">
+      mishkapramod@gmail.com<br>
+      +91 73384 17933<br>
+      <a href="#" target="_blank" rel="noopener">linkedin.com/in/mishkapramod</a>
+    </div>
+  </header>
+
+  <div class="body-grid">
+
+    <!-- LEFT RAIL -->
+    <aside class="rail">
+
+      <div class="block">
+        <p class="label">Education</p>
+        <div class="edu-item">
+          <div class="edu-degree">B.E, Computer Science</div>
+          <div class="edu-school">Nitte Meenakshi Institute of Technology</div>
+          <div class="edu-meta"><span>2024 – 2028</span><span>CGPA 9.50</span></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Pre-University (PCMC)</div>
+          <div class="edu-school">Christ Junior College, Bangalore</div>
+          <div class="edu-meta"><span>2022 – 2024</span><span>92.83%</span></div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">High School</div>
+          <div class="edu-school">JSS Public School, Bangalore</div>
+          <div class="edu-meta"><span>2022</span><span>96.6%</span></div>
+        </div>
+      </div>
+
+      <div class="block">
+        <p class="label">Skills</p>
+        <div class="skill-group">
+          <div class="skill-cat">Programming</div>
+          <div class="chips">
+            <span class="chip">C</span><span class="chip">C++</span><span class="chip">Java</span>
+            <span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">C#</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Cloud &amp; Databases</div>
+          <div class="chips">
+            <span class="chip">AWS</span><span class="chip">MongoDB Atlas</span>
+            <span class="chip">MySQL</span><span class="chip">Google Cloud</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Tools</div>
+          <div class="chips">
+            <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Soft Skills</div>
+          <div class="chips">
+            <span class="chip">Project Mgmt</span><span class="chip">Team Leadership</span>
+            <span class="chip">Critical Thinking</span><span class="chip">Coordination</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <p class="label">Languages</p>
+        <div class="lang-row"><span>English</span></div>
+        <div class="lang-row"><span>Kannada</span></div>
+        <div class="lang-row"><span>Hindi</span></div>
+        <div class="lang-row"><span>Kodava</span></div>
+      </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <div class="block">
+        <p class="label">Objective</p>
+        <p class="objective">
+          Motivated Computer Science undergraduate with a strong interest in
+          <strong>cloud computing</strong>, <strong>web development</strong>, and <strong>cybersecurity</strong>.
+          Experienced building web applications with HTML, CSS, and JavaScript, with foundational
+          knowledge of AWS cloud services and MongoDB. Active hackathon participant, continually
+          building projects to sharpen problem-solving and development skills.
+        </p>
+      </div>
+
+      <div class="block">
+        <p class="label">Projects</p>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Calculator Web Application</span>
+          </div>
+          <p>Built a functional calculator web app using HTML, CSS, and JavaScript, implementing arithmetic operations with an interactive user interface.</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Mental Health Support Website</span>
+            <span class="entry-tag">Smart India Hackathon</span>
+          </div>
+          <p>Developed a web platform for students in Jammu &amp; Kashmir focused on mental health awareness and support. Collaborated with a team to design a user-friendly solution addressing student well-being.</p>
+        </div>
+
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Blockchain Prototype</span>
+            <span class="entry-tag">Diamante Hackathon</span>
+          </div>
+          <p>Explored core blockchain concepts to build a prototype solution during the hackathon, learning decentralized-technology fundamentals and team-based development.</p>
+        </div>
+      </div>
+
+      <div class="block">
+        <p class="label">Certifications</p>
+        <ul class="cert-list">
+          <li><span class="cert-name">AWS Cloud Practitioner Badge</span><span class="cert-issuer">Amazon Web Services</span></li>
+          <li><span class="cert-name">MongoDB Atlas Administrator Certification</span><span class="cert-issuer">MongoDB</span></li>
+          <li><span class="cert-name">Google Cybersecurity Professional Certificate<span class="status-tag">IN PROGRESS</span></span><span class="cert-issuer">Google</span></li>
+          <li><span class="cert-name">Java Basics</span><span class="cert-issuer">Infosys Springboard</span></li>
+          <li><span class="cert-name">AWS Educate Cloud Badges<span class="status-tag">EXPECTED SOON</span></span><span class="cert-issuer">AWS Educate</span></li>
+          <li><span class="cert-name">Google Cloud Skill Boost<span class="status-tag">EXPECTED SOON</span></span><span class="cert-issuer">Google Cloud</span></li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <p class="label">Hobbies &amp; Achievements</p>
+        <div class="ach-grid">
+          <div class="ach-item">
+            <span class="ach-marker">01</span>
+            <div>
+              <div class="ach-title">District-Level Basketball Player</div>
+              <div class="ach-desc">Won multiple State and National level tournaments including VTU Zonals and Interzonals, at NITK, Manipal University, and PES University.</div>
+            </div>
+          </div>
+          <div class="ach-item">
+            <span class="ach-marker">02</span>
+            <div>
+              <div class="ach-title">Class Representative</div>
+              <div class="ach-desc">Chosen as Class Representative for the 3rd semester.</div>
+            </div>
+          </div>
+          <div class="ach-item">
+            <span class="ach-marker">03</span>
+            <div>
+              <div class="ach-title">Sunday Community Member</div>
+              <div class="ach-desc">Member of a student community at college where peers collaborate on coding and explore new domains together.</div>
+            </div>
+          </div>
+          <div class="ach-item">
+            <span class="ach-marker">04</span>
+            <div>
+              <div class="ach-title">Mentored Juniors</div>
+              <div class="ach-desc">Selected to mentor first-year students with academics and doubt clarification, as part of a Peer-to-Peer Mentoring and Learning initiative.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer>MISHKA PRAMOD — RESUME</footer>
+</div>
+</body>
+</html>
